@@ -1,0 +1,9 @@
+runtime/
+work/
+__pycache__/
+.DS_Store
+.env
+*.pyc
+dataset/
+*.csv
+config/gateway/CSP.ini

@@ -1,0 +1,125 @@
+[
+  {
+    "name": "CrunchCoRequestedOTD",
+    "label": "Requested on-time delivery",
+    "description": "Delivered shipments observed by the explicit cube cutoff; actual deliveredDateTime <= requestedTimeOfArrival. No tolerance window.",
+    "type": "DeepSee",
+    "baseObject": "SupplyShipment",
+    "status": "Active",
+    "issueKpi": false,
+    "deepseeKpiSpec": {
+      "namespace": "SC",
+      "cube": "CrunchCoSupplierCube",
+      "kpiMeasure": "%COUNT",
+      "valueType": "percentage",
+      "kpiConditions": [
+        "[requestedOnTime].[H1].[value].&[Yes]"
+      ],
+      "baseConditions": [
+        "[requestedEligible].[H1].[value].&[Yes]"
+      ],
+      "kpiDimensions": [
+        {
+          "name": "supplier",
+          "label": "Supplier",
+          "cubeDimension": "[supplier].[H1].[id]"
+        }
+      ]
+    }
+  },
+  {
+    "name": "CrunchCoCommittedOTD",
+    "label": "Committed on-time delivery",
+    "description": "Delivered shipments observed by the explicit cube cutoff; actual deliveredDateTime <= committedTimeOfArrival. No tolerance window.",
+    "type": "DeepSee",
+    "baseObject": "SupplyShipment",
+    "status": "Active",
+    "issueKpi": false,
+    "deepseeKpiSpec": {
+      "namespace": "SC",
+      "cube": "CrunchCoSupplierCube",
+      "kpiMeasure": "%COUNT",
+      "valueType": "percentage",
+      "kpiConditions": [
+        "[committedOnTime].[H1].[value].&[Yes]"
+      ],
+      "baseConditions": [
+        "[committedEligible].[H1].[value].&[Yes]"
+      ],
+      "kpiDimensions": [
+        {
+          "name": "supplier",
+          "label": "Supplier",
+          "cubeDimension": "[supplier].[H1].[id]"
+        }
+      ]
+    }
+  },
+  {
+    "name": "CrunchCoExpiringUnits",
+    "label": "Units expiring within 21 days",
+    "description": "Positive stock expiring after the cube cutoff and at or before cutoff plus 21 days.",
+    "type": "DeepSee",
+    "baseObject": "ProductInventory",
+    "status": "Active",
+    "issueKpi": false,
+    "deepseeKpiSpec": {
+      "namespace": "SC",
+      "cube": "CrunchCoInventoryCube",
+      "kpiMeasure": "Units",
+      "valueType": "raw",
+      "kpiConditions": [
+        "[category].[H1].[value].&[WithinThreshold]"
+      ],
+      "kpiDimensions": [
+        {
+          "name": "product",
+          "label": "Product",
+          "cubeDimension": "[product].[H1].[id]"
+        }
+      ]
+    }
+  },
+  {
+    "name": "CrunchCoExpiredUnits",
+    "label": "Expired units",
+    "description": "Positive stock at or before the cube cutoff.",
+    "type": "DeepSee",
+    "baseObject": "ProductInventory",
+    "status": "Active",
+    "issueKpi": false,
+    "deepseeKpiSpec": {
+      "namespace": "SC",
+      "cube": "CrunchCoInventoryCube",
+      "kpiMeasure": "Units",
+      "valueType": "raw",
+      "kpiConditions": [
+        "[category].[H1].[value].&[Expired]"
+      ],
+      "kpiDimensions": []
+    }
+  },
+  {
+    "name": "CrunchCoHumidityPeak",
+    "label": "Maximum forecast humidity ingested",
+    "description": "Highest next-24-hour forecast humidity across ingested warehouse observations. Current reading and freshness are reported separately.",
+    "type": "DeepSee",
+    "baseObject": "Location",
+    "status": "Active",
+    "issueKpi": false,
+    "deepseeKpiSpec": {
+      "namespace": "SC",
+      "cube": "CrunchCoHumidityCube",
+      "kpiMeasure": "ForecastPeak",
+      "valueType": "raw",
+      "kpiConditions": [],
+      "kpiDimensions": [
+        {
+          "name": "location",
+          "label": "Warehouse",
+          "cubeDimension": "[location].[H1].[id]"
+        }
+      ]
+    }
+  }
+]

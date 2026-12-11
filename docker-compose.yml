@@ -1,0 +1,28 @@
+services:
+  sco:
+    image: containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3
+    hostname: sco
+    ports:
+      - "127.0.0.1:${CRUNCHCO_DB_PORT:-11975}:1972"
+    volumes:
+      - ./runtime/external:/external
+      - ./:/app:ro
+      - ./work:/state
+    environment:
+      ISC_DATA_DIRECTORY: /external/dur
+      CRUNCHCO_COMPOSE_PROJECT: ${COMPOSE_PROJECT_NAME:-crunchco-holiday-rush}
+      CRUNCHCO_APP_ROOT: /app
+      CRUNCHCO_STATE_ROOT: /state
+      CRUNCHCO_EVIDENCE_DIR: /state/evidence
+      CRUNCHCO_DATASET_DIR: /state/dataset
+  webgateway:
+    image: containers.intersystems.com/intersystems/webgateway:2026.1
+    init: true
+    ports:
+      - "127.0.0.1:${CRUNCHCO_WEB_PORT:-52776}:80"
+    volumes:
+      - ./runtime/webgateway:/webgateway-shared
+    environment:
+      ISC_DATA_DIRECTORY: /webgateway-shared/durable
+      ISC_CSP_CONF_FILE: /webgateway-shared/CSP.conf
+      ISC_CSP_INI_FILE: /webgateway-shared/CSP.ini

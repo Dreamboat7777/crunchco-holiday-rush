@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/intersystems-community/sco-community-setup-example",
+  "commit": "6e0119435e209739f59cb325ce68c5f5433b1f76",
+  "path": "webgateway/CSP.ini",
+  "url": "https://raw.githubusercontent.com/intersystems-community/sco-community-setup-example/6e0119435e209739f59cb325ce68c5f5433b1f76/webgateway/CSP.ini",
+  "downloadSha256": "2803b3878c8d2f2874459a57456b6f89e666599bd1f800522ade54de47fca3b4",
+  "preparedSha256": "0326fe7ef532151b43e8c0a92d482af3c462d3b7a9a04a23e15a4b3fdc98d583",
+  "preparation": "Normalize LF line endings to CRLF to reproduce the accepted rc4 template bytes.",
+  "licenseFile": "config/gateway/LICENSE",
+  "distribution": "The service configuration is downloaded locally by the documented setup step and is excluded from source and release archives."
+}
