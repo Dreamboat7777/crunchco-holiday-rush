@@ -1,0 +1,227 @@
+{
+  "carriers.csv": {
+    "table": "Carrier",
+    "fields": {
+      "ID": "uid",
+      "Name": "name",
+      "Type": "type",
+      "Status": "status"
+    }
+  },
+  "locations.csv": {
+    "table": "Location",
+    "fields": {
+      "ID": "uid",
+      "Name": "name",
+      "Type": "type",
+      "Status": "status",
+      "Street": "street",
+      "City": "city",
+      "State": "stateProvinceIso2",
+      "Country": "countryIso3",
+      "Zip": "postalCode",
+      "Coordinates": "coordinates"
+    }
+  },
+  "products.csv": {
+    "table": "Product",
+    "fields": {
+      "ID": "uid",
+      "Name": "name",
+      "Type": "type",
+      "Brand": "productBrand",
+      "Category": "productCategory",
+      "Family": "productFamily",
+      "ImageUrl": null
+    }
+  },
+  "suppliers.csv": {
+    "table": "Supplier",
+    "fields": {
+      "ID": "uid",
+      "Name": "name",
+      "Type": "type",
+      "Status": "status",
+      "PrimaryLocation": "primaryLocationId"
+    }
+  },
+  "productInventory.csv": {
+    "table": "ProductInventory",
+    "fields": {
+      "id": "uid",
+      "LocationId": "siteLocationId",
+      "ProductId": "productId",
+      "Quantity": "quantity",
+      "UoM": "quantityUom",
+      "ExpirationDate": "expirationDate"
+    }
+  },
+  "purchaseOrders.csv": {
+    "table": "PurchaseOrder",
+    "fields": {
+      "ID": "uid",
+      "SupplierId": "supplierId",
+      "Status": "orderStatus",
+      "PlacedDate": "orderPlacedDate",
+      "ShipTo": "shipToLocationId",
+      "OrderValue": "orderValue",
+      "ValueCurrency": "orderCurrency",
+      "RequestShipDate": "requestedShipDate",
+      "RequestedDeliveryDate": "requestedDeliveryDate"
+    }
+  },
+  "purchaseOrderLines.csv": {
+    "table": "PurchaseOrderLine",
+    "fields": {
+      "ID": "uid",
+      "OrderId": "purchaseOrderId",
+      "lineNumber": "lineNumber",
+      "ProductId": "productId",
+      "Quantity": "quantity",
+      "UoM": "unitOfMeasure",
+      "Status": "status",
+      "Value": "value",
+      "Currency": "valueCurrency"
+    }
+  },
+  "supplyShipments.csv": {
+    "table": "SupplyShipment",
+    "fields": {
+      "ID": "uid",
+      "SupplierId": "supplierId",
+      "Status": "status",
+      "CarrierID": "carrierId",
+      "OriginId": "originLocationId",
+      "DestinationId": "destinationLocationId",
+      "ShipDate": "actualShipDate",
+      "ETA": "estimatedTimeOfArrival",
+      "DeliveryDate": "deliveredDateTime",
+      "RequestedDeliveryDate": "requestedTimeOfArrival",
+      "CommittedDeliveryDate": "committedTimeOfArrival",
+      "TransportMode": "transportMode",
+      "LatestCoordinate": "latestCoordinate"
+    }
+  },
+  "supplyShipmentLines.csv": {
+    "table": "SupplyShipmentLine",
+    "fields": {
+      "ID": "uid",
+      "ShipmentId": "supplyShipmentId",
+      "lineNumber": "lineNumber",
+      "OrderLineId": "purchaseOrderLineId",
+      "OrderId": "purchaseOrderId",
+      "OrderLineNumber": "purchaseOrderLineNumber",
+      "ProductId": "productId",
+      "Quantity": "quantityShipped",
+      "UoM": "unitOfMeasure"
+    }
+  },
+  "customers.csv": {
+    "table": "Customer",
+    "fields": {
+      "ID": "uid",
+      "Name": "name",
+      "Type": "type",
+      "Status": "status",
+      "PrimaryLocation": "primaryLocationId"
+    }
+  },
+  "inventoryThresholds.csv": {
+    "table": "InventoryThreshold",
+    "fields": {
+      "id": "uid",
+      "LocationId": "siteLocationId",
+      "ProductId": "productId",
+      "UpperThreshold": "quantityUpperThreshold",
+      "LowerThreshold": "quantityLowerThreshold"
+    }
+  },
+  "demandPlan.csv": {
+    "table": "DemandPlan",
+    "fields": {
+      "ID": "uid",
+      "Product": "productId",
+      "Location": "locationId",
+      "StartDate": "startDate",
+      "PeriodLength": "timeFrameDays",
+      "Quantity": "quantity",
+      "QuantityUOM": "quantityUom"
+    }
+  },
+  "BOM.csv": {
+    "table": "BOM",
+    "fields": {
+      "bomid": "uid",
+      "ProductId": "productId",
+      "ItemId": "itemId",
+      "Parent Item Id": "parentItemId",
+      "Quantity": "quantity",
+      "Unit of Measure": "unitOfMeasure",
+      "Is Alternate": "isAlternate",
+      "SubstituteFor": "substituteFor"
+    }
+  },
+  "salesOrders.csv": {
+    "table": "SalesOrder",
+    "fields": {
+      "ID": "uid",
+      "Status": "orderStatus",
+      "PlacedDate": "orderPlacedDate",
+      "ShipTo": "shipToLocationId",
+      "OrderValue": "orderValue",
+      "ValueCurrency": "orderCurrency",
+      "RequestShipDate": "requestedShipDate",
+      "RequestedDeliveryDate": "requestedDeliveryDate",
+      "CustomerId": "customerId",
+      "Type": null,
+      "CommittedShipDate": "committedShipDate",
+      "CommittedDeliveryDate": "committedDeliveryDate"
+    }
+  },
+  "salesOrderLines.csv": {
+    "table": "SalesOrderLine",
+    "fields": {
+      "ID": "uid",
+      "OrderId": "salesOrderId",
+      "lineNumber": "lineNumber",
+      "ProductId": "productId",
+      "Quantity": "quantity",
+      "UoM": "unitOfMeasure",
+      "Status": "status",
+      "Value": "value",
+      "Currency": "valueCurrency"
+    }
+  },
+  "salesShipments.csv": {
+    "table": "SalesShipment",
+    "fields": {
+      "ID": "uid",
+      "CustomerId": "customerId",
+      "Status": "status",
+      "CarrierID": "carrierId",
+      "OriginId": "originLocationId",
+      "DestinationId": "destinationLocationId",
+      "ShipDate": "actualShipDate",
+      "ETA": "estimatedTimeOfArrival",
+      "DeliveryDate": "deliveredDateTime",
+      "RequestedDeliveryDate": "requestedTimeOfArrival",
+      "CommittedDeliveryDate": "committedTimeOfArrival",
+      "TransportMode": "transportMode",
+      "LatestCoordinate": "latestCoordinate"
+    }
+  },
+  "salesShipmentLines.csv": {
+    "table": "SalesShipmentLine",
+    "fields": {
+      "ID": "uid",
+      "ShipmentId": "salesShipmentId",
+      "lineNumber": "lineNumber",
+      "OrderLineId": "salesOrderLineId",
+      "OrderId": "salesOrderId",
+      "OrderLineNumber": "salesOrderLineNumber",
+      "ProductId": "productId",
+      "Quantity": "quantityShipped",
+      "UoM": "unitOfMeasure"
+    }
+  }
+}

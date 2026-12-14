@@ -20,6 +20,7 @@ ClassMethod OnPage() As %Status
     write "<meta charset=""utf-8"">",!
     write "<meta name=""viewport"" content=""width=device-width,initial-scale=1"">",!
     write "<meta name=""color-scheme"" content=""light"">",!
+    write "<meta name=""crunchco-release"" content=""0.2.0-rc5"">",!
     write "<title>CrunchCo · 采购履约与备料决策台</title>",!
     write "<style>",!
     write ":root{--ink:#19372f;--muted:#68786f;--line:#dfe5db;--bg:#f6f7f1;--white:#fff;--navy:#163d37;--green:#176c51;--green-bg:#e9f5ef;--amber:#a86012;--amber-bg:#fff3df;--red:#b43c37;--red-bg:#fff0ed;--blue:#286a57;--radius:14px}",!
@@ -29,9 +30,10 @@ ClassMethod OnPage() As %Status
     write ".filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 14px;margin-bottom:30px;box-shadow:0 3px 13px #17364d04}.filter-grid{display:grid;grid-template-columns:1fr 1.7fr .85fr 2.35fr auto;gap:14px;align-items:end}label{display:block;color:#415469;font-size:12px;font-weight:650;margin-bottom:6px}input{width:100%;min-width:0;height:42px;border:1px solid #ccd8e2;border-radius:7px;background:#fff;padding:8px 11px;color:var(--ink)}input:hover{border-color:#a8bac9}input[type=datetime-local]{font-size:13px}#purchase-order-id{font-size:11px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.query-button{height:42px;white-space:nowrap;cursor:pointer;border:0;background:var(--navy);color:#fff;padding:0 21px;border-radius:7px;font-weight:650}.query-button:hover{background:#24564b}.filter-note{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:11px 0 0;font-size:11px;color:var(--muted)}#query-state{color:#546c83}",!
     write ".section{scroll-margin-top:22px;margin-top:30px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:15px}.section-heading-left{display:flex;gap:12px;align-items:center}.section-index{color:#8a9cad;font-size:12px;font-weight:700;letter-spacing:1px}.section-copy{font-size:12px;color:var(--muted);margin:4px 0 0}.raw-link{font-size:12px;white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metric{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px 20px 18px;min-height:120px}.metric.highlight{background:var(--green);border-color:var(--green);color:#fff}.metric-label{font-size:12px;color:var(--muted)}.highlight .metric-label,.highlight .metric-foot{color:#d1e9de}.metric-number{font-size:32px;line-height:1.15;font-weight:740;letter-spacing:-1px;margin:10px 0 5px;font-variant-numeric:tabular-nums}.metric-number.amber{color:var(--amber)}.metric-foot{font-size:11px;color:#8493a1}.unit{font-size:12px;font-weight:500;margin-left:7px;letter-spacing:0;color:#81909d}.highlight .unit{color:#d1e9de}",!
     write ".card{background:#fff;border:1px solid var(--line);border-radius:var(--radius)}.first-record{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:14px 0;padding:17px 20px;background:#f8fcfa;border-color:#d2e7dc}.first-title{font-size:11px;color:var(--green);font-weight:750;margin-bottom:4px}.first-value{font-size:17px;font-weight:650}.first-id{font-size:11px;color:var(--muted);margin-top:3px}.first-quantity{text-align:right;white-space:nowrap}.first-quantity strong{font-size:24px;font-weight:750}.first-quantity small{display:block;font-size:11px;color:var(--muted)}.table-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px 12px}.table-heading span{font-size:11px;color:var(--muted)}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th{font-weight:600;color:#687d8e;background:#f8fafb;padding:11px 20px;border-top:1px solid #e8eef2;border-bottom:1px solid #e8eef2;white-space:nowrap}td{padding:13px 20px;border-bottom:1px solid #edf1f4;vertical-align:top}tbody tr:last-child td{border-bottom:0}.numeric{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;overflow-wrap:anywhere}.id-details{max-width:310px}.id-details summary{cursor:pointer;color:#42645a;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;white-space:nowrap}.id-details[open] summary{margin-bottom:5px}.id-details .mono{padding:7px 9px;background:#f3f6f1;border-radius:5px;min-width:170px}.muted{color:var(--muted)}.empty{padding:28px 20px;text-align:center;color:var(--muted)}.warning{margin-top:12px;background:var(--amber-bg);color:#805717;padding:12px 15px;border-radius:9px;font-size:12px}.error{border:1px solid #e8bdb6;border-left:4px solid var(--red);border-radius:10px;padding:17px 18px;background:#fff7f5;color:#96332e;margin-bottom:14px}.error strong{display:block;font-size:14px;margin-bottom:3px}.error p{font-size:12px;margin:0;overflow-wrap:anywhere}.loading-placeholder{border:1px dashed #cddbe5;border-radius:12px;padding:28px;text-align:center;color:var(--muted);background:#f9fbfc}.section[data-loading=true]{opacity:.75}",!
-    write ".purchase-meta{padding:20px;margin-bottom:15px;display:grid;grid-template-columns:1.2fr 2fr 1fr;gap:20px}.detail-label{color:var(--muted);font-size:11px;margin-bottom:5px}.detail-value{font-weight:650;font-size:14px}.detail-sub{color:var(--muted);font-size:11px;margin-top:3px}.otd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:15px}.otd-card{padding:21px;display:flex;align-items:center;justify-content:space-between;gap:15px}.otd-name{font-size:13px;font-weight:650}.otd-fraction{color:var(--muted);font-size:12px;margin-top:6px}.otd-number{font-size:30px;font-weight:740;letter-spacing:-.8px;color:var(--green);white-space:nowrap}.otd-number[data-outcome=late]{color:var(--amber)}.otd-number[data-outcome=none]{font-size:19px;color:var(--muted)}.otd-caption{font-size:11px;color:var(--muted);margin:5px 0 14px}.shipment-list{display:grid;gap:15px;margin-top:15px}.shipment{padding:20px}.shipment-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.shipment-title{font-size:13px;font-weight:650}.shipment-id{font-size:11px;margin-top:4px;color:var(--muted)}.badge{display:inline-block;font-size:11px;line-height:1.4;border-radius:5px;padding:4px 8px;background:var(--green-bg);color:var(--green);white-space:nowrap}.badge.amber{color:var(--amber);background:var(--amber-bg)}.badge.neutral{color:#60778a;background:#edf2f5}.shipment-route{font-size:11px;color:var(--muted);margin-top:12px}.date-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:17px 0;border-top:1px solid #e7edf1;border-bottom:1px solid #e7edf1;padding:15px 0}.date-value{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:5px}.shipment .table-scroll{margin:0 -20px -20px;border-radius:0 0 var(--radius) var(--radius)}.shipment .table-scroll table{font-size:11px}.table-note{font-size:11px;color:var(--muted);padding:12px 20px;border-top:1px solid #edf1f4}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;color:#81909e;border-top:1px solid var(--line);padding-top:18px;margin-top:35px}.noscript{margin:25px;padding:20px;color:#9c302a;background:#fff0ed}",!
+    write ".purchase-meta{padding:20px;margin-bottom:15px;display:grid;grid-template-columns:1.2fr 2fr 1fr;gap:20px}.detail-label{color:var(--muted);font-size:11px;margin-bottom:5px}.detail-value{font-weight:650;font-size:14px}.detail-sub{color:var(--muted);font-size:11px;margin-top:3px}.otd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:15px}.otd-card{padding:21px;display:flex;align-items:center;justify-content:space-between;gap:15px}.otd-name{font-size:13px;font-weight:650}.otd-fraction{color:var(--muted);font-size:12px;margin-top:6px}.otd-number{font-size:30px;font-weight:740;letter-spacing:-.8px;color:var(--green);white-space:nowrap}.otd-number[data-outcome=late]{color:var(--amber)}.otd-number[data-outcome=none]{font-size:19px;color:var(--muted)}.otd-caption{font-size:11px;color:var(--muted);margin:5px 0 14px}.shipment-list{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin-top:15px}.shipment{padding:20px}.shipment-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.shipment-title{font-size:13px;font-weight:650}.shipment-id{font-size:11px;margin-top:4px;color:var(--muted)}.badge{display:inline-block;font-size:11px;line-height:1.4;border-radius:5px;padding:4px 8px;background:var(--green-bg);color:var(--green);white-space:nowrap}.badge.amber{color:var(--amber);background:var(--amber-bg)}.badge.neutral{color:#60778a;background:#edf2f5}.shipment-route{font-size:11px;color:var(--muted);margin-top:12px}.date-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:17px 0;border-top:1px solid #e7edf1;border-bottom:1px solid #e7edf1;padding:15px 0}.date-value{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:5px}.shipment .table-scroll{margin:0 -20px -20px;border-radius:0 0 var(--radius) var(--radius)}.shipment .table-scroll table{font-size:11px}.table-note{font-size:11px;color:var(--muted);padding:12px 20px;border-top:1px solid #edf1f4}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;color:#81909e;border-top:1px solid var(--line);padding-top:18px;margin-top:35px}.noscript{margin:25px;padding:20px;color:#9c302a;background:#fff0ed}",!
     write "@media(max-width:1050px){.filter-grid{grid-template-columns:1fr 1.7fr .8fr}.field-order{grid-column:1/3}.query-button{width:100%}.metric-number{font-size:29px}.purchase-meta{grid-template-columns:1fr 1.7fr}.meta-status{grid-column:1/-1}.topnav{gap:18px}}",!
     write "@media(max-width:660px){.topbar-inner{padding:0 18px}.brand-sub{display:none}.topnav a:nth-child(3){display:none}main{padding:24px 16px 32px}.page-heading{display:block}h1{font-size:23px}.subtitle{font-size:12px}.connection{display:inline-flex;margin-top:14px}.filters{padding:16px}.filter-grid{grid-template-columns:1fr 1fr;gap:12px}.field-date{grid-column:1/-1;grid-row:1}.field-order{grid-column:1/-1}.query-button{grid-column:1/-1}.cards{grid-template-columns:1fr 1fr;gap:10px}.metric{padding:15px;min-height:113px}.metric-number{font-size:28px}.section-copy{font-size:11px}.raw-link{font-size:11px}.section-heading-left{gap:8px}h2{font-size:18px}.first-record{align-items:flex-start;padding:15px}.first-value{font-size:14px}.first-quantity strong{font-size:21px}.first-id{max-width:230px}.purchase-meta{grid-template-columns:1fr;gap:14px}.meta-status{grid-column:auto}.otd-grid{grid-template-columns:1fr}.otd-card{padding:17px}.date-grid{grid-template-columns:1fr;gap:13px}.date-grid>div{display:grid;grid-template-columns:105px 1fr;align-items:center}.date-grid .detail-label{margin:0}.date-grid .badge{grid-column:2;width:fit-content}.date-grid .date-value{margin:0}.shipment-header{flex-wrap:wrap}th,td{padding:11px 15px}.first-quantity small{font-size:10px}}",!
+    write "@media(max-width:359px){.cards{grid-template-columns:minmax(0,1fr)}}",!
     write "</style>",!
     write "</head>",!
     write "<body>",!
@@ -96,18 +98,27 @@ ClassMethod OnPage() As %Status
     write "function clearSection(prefix) { $(prefix + '-content').hidden = true; $(prefix + '-error').hidden = true; $(prefix + '-placeholder').hidden = false; $(prefix + '-api-link').hidden = true; $(prefix).dataset.loading = 'true'; }",!
     write "function showError(prefix, error) { $(prefix + '-content').hidden = true; $(prefix + '-placeholder').hidden = true; $(prefix + '-error').hidden = false; $(prefix + '-error').querySelector('p').textContent = error.message || '查询未完成，请重新尝试。'; $(prefix).dataset.loading = 'false'; }",!
     write "function showContent(prefix) { $(prefix + '-placeholder').hidden = true; $(prefix + '-content').hidden = false; $(prefix + '-error').hidden = true; $(prefix + '-api-link').hidden = false; $(prefix).dataset.loading = 'false'; }",!
-    write "function errorMessage(code, fallback) { return ({invalidParameters:'查询参数无效，请检查物料、订单、业务时间和效期天数。',unknownProduct:'未找到该物料，请检查物料 ID。',unknownPurchaseOrder:'未找到该采购单，请检查采购单 ID。',unknownOrder:'未找到该采购单，请检查采购单 ID。',queryFailed:'数据库查询失败，请确认 SCO 可用后重试。',incompatibleInventoryUnits:'库存单位缺失或混合，暂时无法安全汇总数量。',incompatibleQuantityUnits:'采购数量单位不一致，暂时无法安全汇总。'})[code] || fallback || '接口返回查询失败。'; }",!
+    write "function errorMessage(code, fallback) { return ({invalidParameters:'查询参数无效，请检查物料、订单、业务时间和效期天数。',unknownProduct:'未找到该物料，请检查物料 ID。',unknownPurchaseOrder:'未找到该采购单，请检查采购单 ID。',queryFailed:'数据库查询失败，请确认 SCO 可用后重试。',incompatibleInventoryUnits:'库存单位缺失或混合，暂时无法安全汇总数量。',inconsistentSourceData:'采购和发货记录的关联、数量或单位不一致，请检查原始数据。'})[code] || fallback || '接口返回查询失败。'; }",!
     write "async function requestJSON(url, signal, name) {",!
     write "  let response;",!
     write "  try { response = await fetch(url, {credentials:'same-origin',cache:'no-store',signal,headers:{Accept:'application/json'}}); }",!
     write "  catch (error) { if (signal.aborted) throw new Error('请求已取消或超时，请重新查询。'); throw new Error('连接失败，请确认本机 SCO 与网关正在运行。'); }",!
     write "  const contentType = response.headers.get('content-type') || '';",!
-    write "  if (!contentType.toLowerCase().includes('application/json')) throw new Error('未收到数据响应，可能需要重新登录 SCO。请先打开管理门户完成登录，再返回刷新。');",!
+    write "  if (response.redirected || contentType.split(';')[0].trim().toLowerCase() !== 'application/json') throw new Error('未收到数据响应，可能需要重新登录 SCO。请先打开管理门户完成登录，再返回刷新。');",!
     write "  let body;",!
     write "  try { body = await response.json(); } catch (error) { throw new Error('接口响应无法解析，请重新查询。'); }",!
-    write "  if (!response.ok || body.ok !== true) throw new Error(errorMessage(body.error && body.error.code, body.error && body.error.message) + '（HTTP ' + response.status + '）');",!
+    write "  if (!response.ok || body?.ok !== true) throw new Error(errorMessage(body?.error?.code, body?.error?.message) + '（HTTP ' + response.status + '）');",!
     write "  if (name === 'inventory') requireFields(body, ['summary','eligibleInventory','hasEligibleInventory','boundary','asOf','productId','inventoryRecordCount','earliestEligibleInventory','dataQuality']);",!
     write "  else requireFields(body, ['purchaseOrder','supplier','purchaseLines','shipments','otd','asOf']);",!
+    write "  const query = url.searchParams;",!
+    write "  const inventory = name === 'inventory';",!
+    write "  const requestedId = query.get(inventory ? 'productId' : 'purchaseOrderId');",!
+    write "  const returnedId = inventory ? body.productId : body.purchaseOrder?.purchaseOrderId;",!
+    write "  if (body.asOf !== query.get('asOf') || typeof returnedId !== 'string' ||",!
+    write "      returnedId.toUpperCase() !== requestedId.toUpperCase() ||",!
+    write "      (inventory && body.minimumShelfLifeDays !== Number(query.get('minimumShelfLifeDays')))) {",!
+    write "    throw new Error('返回的记录与本次查询条件不一致，请重新查询。');",!
+    write "  }",!
     write "  return {body, status: response.status};",!
     write "}",!
     write "function renderInventory(data) {",!
@@ -170,7 +181,7 @@ ClassMethod OnPage() As %Status
     write "  const controller=new AbortController(); activeController=controller;",!
     write "  const asOfValue=$('as-of').value, asOf=asOfValue.length===16?asOfValue+':00':asOfValue;",!
     write "  const inventoryURL=new URL('CrunchCo.InventoryEligible.cls',location.href), purchaseURL=new URL('CrunchCo.PurchaseDelivery.cls',location.href);",!
-    write "  inventoryURL.search=new URLSearchParams({productId:$('product-id').value,asOf,minimumShelfLifeDays:$('shelf-life').value});",!
+    write "  inventoryURL.search=new URLSearchParams({productId:$('product-id').value,asOf,minimumShelfLifeDays:Number($('shelf-life').value)});",!
     write "  const lotURL=new URL('CrunchCo.NextExpiringLot.cls',location.href); lotURL.search=inventoryURL.search; $('next-lot-api-link').href=lotURL.href;",!
     write "  purchaseURL.search=new URLSearchParams({purchaseOrderId:$('purchase-order-id').value,asOf});",!
     write "  clearSection('inventory'); clearSection('procurement');",!
@@ -186,7 +197,28 @@ ClassMethod OnPage() As %Status
     write "  setText('connection-text',completed===2?'SCO 查询成功':completed===1?'部分查询失败':'查询失败'); setText('query-state',completed===2?'已更新 · ' + time(asOf):'请检查失败区域后重新查询'); activeController=null;",!
     write "}",!
     write "$('query-form').addEventListener('submit',query);",!
-    write "$('query-form').addEventListener('input',()=>{setText('query-state','条件已修改，请点击查询更新结果');});",!
+    write "function resetResults() {",!
+    write "  requestVersion++;",!
+    write "  if (activeController) activeController.abort();",!
+    write "  activeController = null;",!
+    write "  for (const prefix of ['inventory', 'procurement']) {",!
+    write "    clearSection(prefix);",!
+    write "    $(prefix).dataset.loading = 'false';",!
+    write "    $(prefix).removeAttribute('data-http-status');",!
+    write "    $(prefix + '-placeholder').hidden = true;",!
+    write "    $(prefix + '-api-link').removeAttribute('href');",!
+    write "  }",!
+    write "  $('next-lot-api-link').removeAttribute('href');",!
+    write "  $('query-form').setAttribute('aria-busy','false');",!
+    write "  $('connection').dataset.state = 'idle';",!
+    write "  setText('connection-text','等待查询');",!
+    write "  setText('inventory-context','按数量与剩余效期判断当前库存快照。');",!
+    write "  setText('procurement-context','要求日期与供应商承诺日期分别核对。');",!
+    write "  setText('query-button','查询 / 刷新');",!
+    write "  setText('query-state','条件已修改，请点击查询更新结果');",!
+    write "}",!
+    write "$('query-form').addEventListener('input', resetResults);",!
+    write "$('query-form').addEventListener('invalid', resetResults, true);",!
     write "query();",!
     write "</script>",!
     write "</body>",!

@@ -22,20 +22,21 @@ ClassMethod OnPreHTTP() As %Boolean
                 set body=..Error("invalidParameters",validation),http="400 Bad Request"
             } else {
                 set stamp=$translate(asOf,"T"," ")
-                try { set boundary=$SYSTEM.SQL.Functions.DATEADD("day",+days,stamp) } catch dateError { set boundary="" }
-                if (boundary="")!(##class(%Library.TimeStamp).IsValid(boundary)'=1) {
+                set boundary=..Boundary(stamp,+days)
+                if boundary="" {
                     set body=..Error("invalidParameters","The shelf-life boundary is outside the supported timestamp range."),http="400 Bad Request"
                 } else {
-                    set boundary=$extract(boundary,1,19)
                     set body=..Query(product,stamp,boundary,+days,.http)
                 }
             }
         }
+        set payload=body.%ToJSON()
     } catch exception {
         set body=..Error("queryFailed","The inventory query could not be completed."),http="500 Internal Server Error"
+        set payload=body.%ToJSON()
     }
     set %response.Status=http
-    set %request.Data("_CrunchCoInventoryBody",1)=body.%ToJSON()
+    set %request.Data("_CrunchCoInventoryBody",1)=payload
     quit 1
 }
 
@@ -67,6 +68,13 @@ ClassMethod Validate(product As %String, asOf As %String, days As %String) As %S
     if $order(%request.Data("asOf",1))'="" quit "asOf must occur once."
     if $order(%request.Data("minimumShelfLifeDays",1))'="" quit "minimumShelfLifeDays must occur at most once."
     quit ""
+}
+
+ClassMethod Boundary(stamp As %String, days As %Integer) As %String
+{
+    try { set boundary=$SYSTEM.SQL.Functions.DATEADD("day",days,stamp) } catch dateError { set boundary="" }
+    if (boundary="")!(##class(%Library.TimeStamp).IsValid(boundary)'=1) quit ""
+    quit $extract(boundary,1,19)
 }
 
 ClassMethod Query(product As %String, stamp As %String, boundary As %String, days As %Integer, Output http As %String) As %DynamicObject

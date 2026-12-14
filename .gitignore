@@ -7,3 +7,4 @@ __pycache__/
 dataset/
 *.csv
 config/gateway/CSP.ini
+config/gateway/.setup-*/

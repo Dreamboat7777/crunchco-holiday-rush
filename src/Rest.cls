@@ -11,6 +11,7 @@ XData UrlMap
 
  <Route Url="/inventory/next-expiring" Method="POST" Call="NextLot"/>
  <Route Url="/inventory/eligible" Method="POST" Call="Eligible"/>
+ <Route Url="/purchase/delivery" Method="POST" Call="Purchase"/>
  <Route Url="/warehouse" Method="POST" Call="Warehouse"/>
 </Routes>
 }

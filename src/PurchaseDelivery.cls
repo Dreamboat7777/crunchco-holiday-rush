@@ -129,6 +129,7 @@ ClassMethod Query(orderId As %String, stamp As %String, Output http As %String) 
     while rows.%Next() {
         set lineId=rows.%Get("purchaseOrderLineId"),shipmentId=rows.%Get("shipmentId"),shipmentLineId=rows.%Get("shipmentLineId")
         if (shipmentId="")!('lineMap.%IsDefined(lineId))!(rows.%Get("purchaseOrderId")'=canonicalId) return invalid
+        if rows.%Get("supplierId")'=order.supplierId return invalid
         if seenShipmentLines.%IsDefined(shipmentLineId) return invalid
         do seenShipmentLines.%Set(shipmentLineId,1,"boolean")
         set line=lineMap.%Get(lineId),quantity=rows.%Get("quantityShipped")

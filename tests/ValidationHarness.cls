@@ -18,11 +18,19 @@ ClassMethod Request(className As %String, product As %String, asOf As %String, d
     new %request,%response
     set %request=##class(%CSP.Request).%New(),%response=##class(%CSP.Response).%New()
     set %request.Method=verb
-    set %request.Data("productId",1)=product,%request.Data("asOf",1)=asOf,%request.Data("minimumShelfLifeDays",1)=days
+    set bodyKey="_CrunchCoInventoryBody"
+    if className="CrunchCo.Operations" {
+        set bodyKey="_CrunchCoOperationsBody"
+    } elseif className="CrunchCo.PurchaseDelivery" {
+        set bodyKey="_CrunchCoPurchaseBody",%request.Data("purchaseOrderId",1)=product
+    } else {
+        set %request.Data("productId",1)=product
+    }
+    set %request.Data("asOf",1)=asOf,%request.Data("minimumShelfLifeDays",1)=days
     if duplicate'="" { set %request.Data(duplicate,2)="duplicate" }
     set pre=$classmethod(className,"OnPreHTTP")
     set result={},result.http=%response.Status
-    set result.body=##class(%DynamicObject).%FromJSON(%request.Data("_CrunchCoInventoryBody",1))
+    set result.body=##class(%DynamicObject).%FromJSON(%request.Data(bodyKey,1))
     quit result.%ToJSON()
 }
 }

@@ -1,50 +1,74 @@
-# Validation for 0.2.0-rc4
+# Validation and test boundaries
 
-Source: [Dreamboat7777/crunchco-holiday-rush](https://github.com/Dreamboat7777/crunchco-holiday-rush). These results describe the tested release and their scope; they do not imply approval by the contest organizers.
+## Version 0.2.0-rc5
 
-## Authenticated HTTP and live Warehouse
+This maintenance release follows [0.2.0-rc4](https://github.com/Dreamboat7777/crunchco-holiday-rush/commit/117a130253c8d638de5bb2d3a154a1f51766ec10). Results below identify the build and the test method.
 
-On 11 December 2026, an independent reviewer ran `/csp/sc/CrunchCo.FullAcceptance.cls` through a normal authenticated IRIS browser session. The downloaded report identified release `0.2.0-rc4`, API base `/csp/sc/crunchco/api/v1`, and **391 passed, zero failed**, with all individual results passing and no redirects. The run finished at 01:31:55 UTC.
+### Authenticated browser run on 14 December 2026
 
-The requests covered 192 next-expiring single-lot cases, 192 aggregate cases, six HTTP error-contract cases and the warehouse query. These were real HTTP requests, separate from direct class tests. HTML sign-in responses, redirects, incorrect status codes and missing response headers are test failures.
+The maintenance build ran in a new isolated SCO instance on an Apple Silicon Mac, using the verified official dataset. The build still carried the rc4 version label when tested. Its source matched the 56-file maintenance manifest, including revision 2 of the internal browser test suite. The public package changes version labels, documentation and test packaging. It leaves the executable dashboard logic, API handlers, inventory and purchase rules, and import and weather logic unchanged.
 
-Live Warehouse observations confirmed physical inventory 122,783, supplier reliability, a humidity Issue with a stale-weather warning, and PART006 aggregate eligible inventory 2,670 versus the selected single lot of 250 Each. Live error recovery and lot expansion were not separately recorded in this observation. A stale weather warning is not a fresh all-clear.
+The operator signed in through the local IRIS portal. The browser issued real same-origin requests to `/csp/sc/crunchco/api/v1`. The results page showed **391 passed, 0 failed, 0 skipped**. We counted 391 distinct results on the page. No historical replay, direct method call or simulated session contributed to that count.
 
-## Clean-clone setup and backend suite
+| HTTP contract | Passed | Failed |
+| --- | ---: | ---: |
+| Next-expiring lot over 24 products and 8 cutoff and threshold combinations | 192 | 0 |
+| Eligible aggregate over the same combinations | 192 | 0 |
+| Unknown product, missing product, invalid date, negative days, duplicate product parameter and wrong method | 6 | 0 |
+| Full warehouse | 1 | 0 |
 
-An independent empty clone with no runtime, data or evidence directories completed the documented rc4 startup and backend verification on 11 December 2026. All 17 CSVs and the license were downloaded from the pinned official commit, rather than copied from a local data cache. The vendor Docker images were already cached.
+The checks required the expected status, JSON content, response headers and business values. The six negative cases expected one 404, four 400 responses and one 405. Separately, all four API routes rejected anonymous GET requests with HTTP 401.
 
-| Check | Result |
+In the live Warehouse view we checked six suppliers, 91 late customer orders, inventory totals and an open humidity Issue with a stale observation warning. The order dashboard showed 300 of 300 units received on the default purchase line, on time against the requested date and late against the committed date.
+
+| PART006 business cutoff with 21 days | First eligible quantity | Eligible total |
+| --- | ---: | ---: |
+| 2026-12-11 00:00:00 | 250 | 2,670 |
+| 2026-12-19 23:59:59 and 2026-12-20 00:00:00 | 250 | 2,670 |
+| 2026-12-20 12:45:59 | 250 | 2,670 |
+| 2026-12-20 12:46:00 | 790 | 2,420 |
+| 2026-12-20 12:48:00 | 670 | 1,630 |
+| 2028-01-01 00:00:00 | None | 0 |
+
+A changed product required a fresh query. The empty state cleared the prior lot. The two public dashboards and their API links support these manual checks. The browser test page, its internal regression runner, the host unit test module and raw reports are excluded from the release. See [First local IRIS login](README.md#first-local-iris-login) and [Verification commands](README.md#verification-commands) for the checks included here.
+
+### Public package check
+
+An independent export of the 52 release files started with an empty runtime and SC database. Setup used cached vendor images, the verified 17-file dataset directory and the pinned upstream gateway download. All 30,938 rows loaded and a repeat added zero. All 17 dataset checks and the backend verification command passed, including 1,510 purchase orders, three cubes, five native KPIs and 28 weather checks. The four API routes again returned 401 without a session. This export had no separate signed-in browser run.
+
+The packaging review compared the release against the maintenance build. It verified the dashboard scripts and API code byte for byte, checked the generated CSP pages, and confirmed the only changes to startup and page-generation scripts were removal of the test page and its console instructions. The release notes and labels identify the new package. The verification summary was added after the package check.
+
+## Maintenance checks on 14 December 2026
+
+Tests used a separate SCO deployment on macOS Apple Silicon. The Compose project, loopback ports, bind mounts and database were independent of the retained rc4 instance. The automated backend checks did not require a browser session.
+
+| Area | Observed result |
 | --- | --- |
-| Source download | 18 verified downloads from fixed official commit `90f15b90705043aab2cd79092db925acc3604a62` |
-| Import | 17 initially empty tables; 30,938 rows; 92,556 references checked |
-| Idempotence | Repeat import inserted zero rows; every mapped value and internal ID unchanged |
-| Integrity rejection | Same-count content changes, duplicate inventory UIDs and shipment lines without corresponding PO lines rejected |
-| Dataset preparation | Seven checks passed: offline input, verified cache, invalid/missing input and interrupted-download atomicity |
-| Lot and aggregate | 192 next-lot cases and 192 aggregate regression cases passed |
-| Request and inventory edges | 12 request-validation cases and seven zero/negative/unknown-expiry and midnight/second-boundary cases passed |
-| Purchase and supplier | All 1,510 purchase orders checked; 12 supplier KPI groups compared to independent source grouping |
-| Analytics | Three Analytics Cubes and five native Business KPI definitions built and checked |
-| Inventory | Physical 122,783; expired 5,091; within threshold 61,189; eligible 56,503; 91 late sales orders |
-| Public weather | Open-Meteo response fetched, ingested and used to create a native humidity Issue |
-| Weather lifecycle | 15 checks passed, including stale data, close/reopen, duplicates and provider revisions |
-| Data preservation | Temporary edge/weather fixtures rolled back; all original imported records unchanged |
-| Protected REST | Anonymous HTTP probes returned 401 without redirects |
+| Downloads | An empty staging directory fetched all 17 CSVs and LICENSE from commit `90f15b90705043aab2cd79092db925acc3604a62`. A second download using the official ZIP reproduced all 18 file hashes. The pinned Gateway template passed both byte checks. |
+| Setup and input validation | 13 host tests passed in normal and optimized Python. 17 dataset checks passed, including archive membership, integrity, timeout recovery and failure handling. A second checkout with the same project name and a second project using the same checkout both stopped at the ownership check. |
+| Import and restart | All 17 tables started empty. 30,938 rows were inserted and 92,556 references checked. A second insert added zero rows. All column and internal-ID fingerprints matched. A later startup verified the existing data without reimporting. |
+| Corruption checks | Rejected same-count value changes, duplicate inventory UIDs, a missing order line, a wrong supplier and a wrong customer. |
+| Stock APIs | 192 single-lot and 192 aggregate checks, 16 request errors and 8 stock edges passed. Equal expiries use UID order. Stock at the exact cutoff plus the threshold is excluded. |
+| Purchases | 1,510 orders, 2,974 purchase lines and 2,786 shipment lines were checked against the pinned inputs. Duplicate response IDs and missing or mismatched lines fail validation. |
+| Operations | 12 supplier KPI groups, 3 sales cutoffs and 8 ordered-value groups matched independent calculations. Three native cubes and five KPI definitions were checked. |
+| Inventory | At `2026-12-11T00:00:00` and 21 days, physical 122,783, expired 5,091, within threshold 61,189, eligible 56,503. PART006 had 2,670 eligible units and a 250-unit selected lot. |
+| Weather | A live Open-Meteo fetch returned 71% current and 96% forecast peak. A native Issue opened. A repeat refresh reused the observation. 28 weather checks covered hourly coverage, invalid values, freshness, closure, reopening, revisions and rollback. |
+| Isolation | Temporary stock and weather fixtures were rolled back. All imported table fingerprints remained unchanged. Without a login, the three pages returned login forms and all four REST GET routes returned HTTP 401. |
+| Browser | The local Chrome harness passed 47 checks including reproductions against the old UI, invalid input, stale response prevention, partial failures, lot details and three pages at eight widths from 320 to 1280 pixels. It used recorded responses. |
+| Final page logic | 13 Node.js response checks passed, including the later product and purchase ID guards. All 391 saved responses passed the final validators. The case definitions matched rc4. All 25 altered responses were rejected. |
 
-Tested host: macOS 26.5.1, Apple Silicon arm64, Docker client/server 29.9.2, Compose 5.6.1 and host Python 3.13.0. Images: SCO Community `2026.1-1.7.3`, Web Gateway `2026.1`. Linux and Windows startup were not executed.
+The browser simulations and saved-response checks above ran before the authenticated test. They are separate regression checks and do not count as live HTTP results.
 
-The independent clean-clone backend test did not repeat browser login. Its backend receipts are distinct from the authenticated HTTP/UI evidence on the retained instance. No account reset, password change or authentication bypass was used by the application or automated verification.
+For a local timing comparison, each of four business cutoffs had one warm-up and three measured backend queries. The median of their four medians moved from 111.65 ms to 43.7 ms. Every non-weather result field had the same digest. Weather was included in query time and excluded from equality checks because its age changes. These are local measurements with cached vendor images.
 
-## Session-boundary repair
+## Historical authenticated run on 11 December 2026
 
-The prior standalone API application used a different session cookie path from the protected SC page application. rc4 moves browser REST calls to `/csp/sc/crunchco/api/v1`, inside the existing `/csp/sc/` path. The new application retains the page application's authentication and access policy. Unexpected policies fail closed; the original page, portal and legacy API applications are not overwritten. Cookie scope and login groups are not broadened, and anonymous access is not enabled.
+A reviewer used the normal IRIS browser session on the retained rc4 instance. Its downloaded acceptance report identified release `0.2.0-rc4`, API base `/csp/sc/crunchco/api/v1`, and **391 passed, zero failed**. The run finished at 01:31:55 UTC and covered 192 single lots, 192 aggregates, six error contracts and one warehouse query.
 
-This follows the vendor's [same-cookie-path session sharing](https://docs.intersystems.com/supplychain20261/csp/docbook/DocBook.UI.Page.cls?KEY=GCSP_authshare) documentation. The authenticated 391-request rerun confirms that the normal page session reaches the protected REST endpoints.
+The live Warehouse observations included 122,783 physical units, supplier reliability, a humidity Issue with a stale-weather warning, and PART006 aggregate 2,670 versus selected lot 250 Each. Live error recovery and lot expansion were not separately recorded that day.
 
-## Publication packaging and limits
+An independent empty clone also completed setup and backend verification on 11 December. That clone downloaded the fixed data and reused cached vendor images. It did not repeat login. The published setup used a manual preparatory step for the Gateway template. The maintenance scripts now automate that verified step.
 
-Runtime application code, generated pages, setup/import scripts, tests, Compose and analytics configuration, and VERSION are unchanged from the accepted rc4 release. The public source tree is independent of development Git history and excludes raw acceptance reports, logs, runtime state, dataset files and account values. Documentation and packaging metadata point to the public repository.
+## Scope and limits
 
-The upstream Web Gateway service configuration is deliberately not bundled. README's preparatory command downloads it from a fixed upstream commit, verifies the download hash, and reproduces the exact accepted CRLF configuration bytes. The downloaded file remains ignored by Git. The application startup script is unchanged. The pinned upstream source, license and both hashes are recorded in `config/gateway/upstream.json`. The preparatory command was executed in a new isolated directory: the pinned download passed, the resulting configuration matched the accepted bytes, repeat preparation succeeded, and a changed existing configuration was rejected without replacement. The unchanged runtime-preparation script copied the expected configuration. No container restart was required for this packaging check.
-
-The warehouse dashboard is custom CSP with native SCO Analytics Cubes and Business KPIs. Weather is an explicit external HTTP fetch and Embedded Python integration with native Issue Management; no separate SCO Data Integration pipeline, Interoperability Production or unattended schedule is claimed. Outdoor humidity is a risk proxy, not an indoor sensor. Strictly greater than the 21-day expiry boundary is the application's documented convention, not an organizer ruling. No Technology Bonus or organizer approval is claimed.
+The tested images are SCO Community `2026.1-1.7.3` and Web Gateway `2026.1`. Linux and Windows startup remain untested. The dashboard uses CSP with native SCO Business KPIs and Analytics Cubes. Weather refresh is explicit and uses Embedded Python and native Issue Management. Outdoor humidity is a proxy for risk. The strict expiry rule is an application convention. No contest ruling, Technology Bonus or organizer approval is inferred.
